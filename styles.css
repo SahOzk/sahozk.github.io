@@ -1104,3 +1104,260 @@ a.btn[href="/backlog"]{white-space:nowrap}
 .fp-status.ok{color:#7fd39a}.fp-status.warn{color:#e5c25e}.fp-status.error{color:#ff8a8a}
 .fp-dialog .button-row{justify-content:flex-start}.fp-dialog .fp-spacer{flex:1}
 @media(max-width:480px){.fp-dialog .button-row{flex-direction:row;flex-wrap:wrap}.fp-dialog .fp-spacer{display:none}.fp-row small{white-space:normal}}
+
+/* ---- Phone layout (7 Dec 2026): bottom tabs like a store app, simple top bar, no command bar. Desktop unchanged. ---- */
+.mobile-title,.mobile-only,.mobile-tabs,.mobile-progress,.mobile-segment,.mobile-search-close{display:none}
+@media(max-width:780px){
+  .command-bar{display:none}
+  .workspace{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  #app{padding:14px 12px 28px}
+  .topbar{gap:6px;padding:0 8px 0 14px}
+  .topbar .mobile-menu,.topbar .server-pill,.topbar .wallet-pill,.topbar [data-system-restart],.topbar [data-system-stop],.topbar .notification-button{display:none!important}
+  .mobile-title{display:block;flex:1;min-width:0;font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-only{display:inline-flex}
+  .top-actions{gap:6px}
+  .mobile-cart{position:relative;align-items:center;justify-content:center}
+  .mobile-cart b{position:absolute;right:-4px;top:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--accent,#3d8bfd);color:#fff;font-size:10px;display:grid;place-items:center}
+  .mobile-cart b[hidden]{display:none}
+  .global-search{display:none}
+  body.m-search .global-search{display:flex;align-items:center;gap:6px;position:absolute;inset:0;padding:0 8px;background:rgba(9,20,30,.98);z-index:2}
+  body.m-search .global-search input{flex:1;min-width:0}
+  body.m-search .mobile-search-close{display:inline-flex;flex:none}
+  body.m-search .search-popover{top:calc(var(--top) - 4px);left:8px;right:8px;max-height:70dvh}
+  .mobile-progress{display:block;position:sticky;top:var(--top);z-index:39;height:3px;background:rgba(61,139,253,.18)}
+  .mobile-progress[hidden]{display:none}
+  .mobile-progress i{display:block;height:100%;width:0;background:#4fa3ff;transition:width .4s}
+  .mobile-segment{display:flex;gap:6px;padding:10px 12px 0}
+  .mobile-segment[hidden]{display:none}
+  .mobile-segment a{flex:1;text-align:center;padding:8px 10px;border-radius:999px;border:1px solid #29465a;color:#b9c7d3;font-weight:700;font-size:14px;text-decoration:none}
+  .mobile-segment a.active{background:#1f4f7a;border-color:#3d8bfd;color:#fff}
+  .mobile-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(9,19,28,.97);backdrop-filter:blur(16px);border-top:1px solid #29465a}
+  .mobile-tabs a,.mobile-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;background:none;border:0;color:#8fa3b4;font:inherit;font-size:11px;font-weight:600;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mobile-tabs .ui-icon{width:23px;height:23px}
+  .mobile-tabs span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-tabs .active{color:#fff}
+  .mobile-tabs .active .ui-icon{color:#4fa3ff}
+  .mobile-tabs b{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red,#e5484d);color:#fff;font-size:10px;display:grid;place-items:center}
+  .mobile-tabs b[hidden]{display:none}
+  .toast-stack{left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .sidebar{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
+/* ---- Phone cards (7 Dec 2026): store-style list cards with cover art, vertical calendar, hero arrows clear of buttons. Desktop unchanged. ---- */
+@media(max-width:780px){
+  .table-panel:has(.wishlist-table){border:0;background:none;overflow:visible;border-radius:0}
+  .wishlist-table{display:block;min-width:0;width:100%}
+  .wishlist-table thead{display:none}
+  .wishlist-table tbody{display:flex;flex-direction:column;gap:8px}
+  .wishlist-table tr{display:grid;grid-template-columns:120px minmax(0,1fr) auto;grid-template-areas:"img name name" "img price act" "img low act";gap:4px 10px;align-items:center;padding:10px;border:1px solid #28465d;background:#102232;border-radius:10px}
+  .wishlist-table td{display:block;padding:0!important;border:0!important;min-width:0;font-size:13px!important;background:none!important}
+  .wishlist-table td:first-child,.wishlist-table .table-game{display:contents}
+  .wishlist-table .table-game>a{display:block!important;grid-area:img;align-self:start}
+  .wishlist-table .table-game img,.wishlist-table .table-game .image-placeholder{display:block;width:120px;height:56px;object-fit:cover;border-radius:6px}
+  .wishlist-table .table-game>span{grid-area:name;min-width:0}
+  .wishlist-table .table-game>span small{display:none}
+  .wishlist-table .table-game strong{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .wishlist-table td:nth-child(2){grid-area:price;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-weight:700}
+  .wishlist-table td:nth-child(2) .wl-inline{display:inline-flex;order:-1;margin:0}
+  .wishlist-table td:nth-child(2) .wl-inline small{display:none}
+  .wishlist-table .wl-regular{font-weight:400;font-size:11px;color:var(--muted)}
+  .wishlist-table td:nth-child(5){grid-area:low;color:var(--muted);font-size:11px!important;line-height:1.35}
+  .wishlist-table td:nth-child(5):before{content:"MENA dip "}
+  .wishlist-table td:nth-child(5) .wl-six-inline{display:inline;margin:0}
+  .wishlist-table td:nth-child(5) .wl-six-inline small{font-size:11px}
+  .wishlist-table td:nth-child(5) .wl-six-inline small:before{content:" · "}
+  .wishlist-table .wl-col-discount,.wishlist-table .wl-col-end,.wishlist-table .wl-col-six{display:none!important}
+  .wishlist-table td:nth-child(7){grid-area:act;align-self:end}
+  .wishlist-table td[colspan]{grid-column:1/-1;grid-row:1/-1}
+  .wishlist-table tr:has(td[colspan]){display:block;border:0;background:none}
+
+  .game-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+  .game-card{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:start;padding:10px;border-radius:10px}
+  .game-card .game-cover{grid-column:1;grid-row:1/span 3;height:56px!important;border-radius:6px}
+  .game-card .game-cover:after{display:none}
+  .game-card-body{display:contents}
+  .game-card-body>*{grid-column:2;min-width:0;margin-top:0!important}
+  .game-card-body>.card-actions{grid-column:1/-1;margin-top:6px!important;flex-wrap:wrap}
+  .game-card h3{font-size:14px;line-height:1.25;margin:0}
+  .game-card .card-meta{display:flex!important;flex-wrap:wrap;justify-content:flex-start;gap:4px 8px}
+  .game-card .card-studio{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .game-card .card-actions .btn{min-height:32px;padding:5px 10px;font-size:12px}
+
+  .bundle-row{grid-template-columns:96px minmax(0,1fr);gap:4px 10px;align-items:start}
+  .bundle-row>:first-child{grid-row:1/span 2;width:96px;height:45px;object-fit:cover;border-radius:5px}
+  .bundle-row>div{min-width:0}
+  .bundle-row>div:nth-child(2) strong{display:block;overflow-wrap:anywhere}
+  .bundle-row .bundle-studio{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bundle-row>div:nth-child(3){grid-column:2;grid-row:3;justify-self:start}
+  .bundle-row>div:nth-child(4){grid-column:2;grid-row:3;justify-self:end;text-align:right}
+  .bundle-card,.bundle-card-head,.bundle-title-line>div{min-width:0}
+  .bundle-title-line h3{overflow-wrap:anywhere}
+
+  .hero-controls{top:14px;right:14px;bottom:auto}
+  .hero-controls button{width:34px;height:34px}
+
+  .cal-week-grid{grid-template-columns:minmax(0,1fr)!important;gap:6px}
+  .cal-week-grid .cal-day{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:8px 10px;align-items:start}
+  .cal-week-grid .cal-day-head{flex-direction:column;align-items:center;gap:2px;padding-top:4px}
+  .cal-week-grid .cal-empty{text-align:left;margin:4px 0}
+  .cal-week-grid .cal-game{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:10px}
+  .cal-week-grid .cal-game-name{font-size:13px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .cal-week-grid .cal-badge{font-size:9px;padding:0 4px}
+  .cal-week-grid .cal-more{justify-self:start;margin-top:0}
+
+  .search-result b{display:block;overflow-wrap:anywhere}
+}
+/* ---- Phone menu + discovery filter sheet + wishlist price colour (7 Dec 2026). Desktop unchanged. ---- */
+.mobile-menu-sheet{display:none}
+@media(max-width:780px){
+  .wishlist-table td:nth-child(2){color:#66c0f4}
+  .wishlist-table td:nth-child(2) .wl-regular{color:var(--muted)}
+
+  .mobile-menu-sheet{display:block;position:fixed;left:0;right:0;top:var(--top);bottom:calc(60px + env(safe-area-inset-bottom,0px));z-index:70;overflow-y:auto;overscroll-behavior:contain;background:#0b1620;padding:14px 14px 24px}
+  .mobile-menu-sheet[hidden]{display:none}
+  body.m-menu,body.m-sheet{overflow:hidden}
+  .mobile-menu-sheet h2{display:none}
+  .mobile-menu-sheet h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 4px 8px}
+  .mobile-menu-links{display:flex;flex-direction:column;border:1px solid #223a4d;border-radius:12px;overflow:hidden;background:#102232}
+  .mobile-menu-links a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 14px;color:var(--text);text-decoration:none;font-size:16px;font-weight:600;border-top:1px solid #1d3344}
+  .mobile-menu-links a:first-child{border-top:0}
+  .mobile-menu-links a .ui-icon{width:22px;height:22px;color:#8fb8e0;flex:none}
+  .mobile-menu-links a span{flex:1;min-width:0}
+  .mobile-menu-links a i{font-style:normal;color:var(--muted);font-size:22px;line-height:1}
+  .mobile-menu-links a.active{background:#173a57}
+  .mobile-menu-server{display:grid;gap:8px}
+  .mobile-menu-server .btn{width:100%;min-height:46px;justify-content:center}
+  .mobile-menu-server .btn.danger{border-color:#7a2f35;color:#ff9aa0;background:#1d1216}
+
+  .disc-scan-note{font-size:12px;padding:8px 10px}
+  .disc-search-row{flex-wrap:nowrap}
+  .disc-search-row input{flex:1;min-width:0;width:auto}
+  .disc-sheet-btn{flex:none;display:inline-flex;align-items:center;gap:6px}
+  .disc-sheet-btn.is-on{border-color:#3d8bfd;color:#fff}
+  .disc-sheet-btn b{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#3d8bfd;color:#fff;font-size:11px;display:inline-grid;place-items:center}
+  .disc-sheet{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:#0b1620}
+  .disc-sheet[hidden]{display:none}
+  .disc-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid #223a4d;font-size:17px}
+  .disc-sheet-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px 20px}
+  .disc-sheet-body h4{margin:16px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .disc-sheet .filter-bar{margin:0 0 10px}
+  .disc-sheet .disc-filters{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;align-items:end}
+  .disc-sheet .disc-f{min-width:0}
+  .disc-sheet .disc-f select{width:100%;min-width:0}
+  .disc-sheet .disc-money,.disc-sheet .disc-money input{width:100%;min-width:0}
+  .disc-sheet .chip[data-disc-clear]{display:none}
+  .disc-sheet [data-disc-mature]{justify-self:start}
+  .disc-sheet-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #223a4d}
+  .disc-sheet-foot .btn{min-height:46px;justify-content:center}
+}
+/* ---- Phone media page (7 Dec 2026): flat summary, clear job buttons, foldable sections, tables as rows. Desktop unchanged. ---- */
+@media(max-width:780px){
+  .page-head [data-open-folder],.quick-job[data-open-folder]{display:none}
+  .media-summary{grid-template-columns:1fr 1fr!important;gap:0;border:1px solid #2a3d4d;border-radius:12px;background:#121a21;overflow:hidden}
+  .media-summary .storage-hero{grid-column:1/-1!important;background:none;border:0;border-bottom:1px solid #2a3d4d;border-radius:0;padding:12px 14px}
+  .media-summary .storage-hero strong{font-size:30px;margin:2px 0}
+  .media-summary .storage-hero span{font-size:11px;color:var(--muted)}
+  .media-summary .storage-card,.media-sec .storage-card{background:none!important;border:0!important;border-radius:0;padding:10px 14px}
+  .media-summary .storage-card:nth-child(even){border-right:1px solid #2a3d4d!important}
+  .media-summary .storage-card:nth-child(n+4){border-top:1px solid #2a3d4d!important}
+  .media-summary small,.media-sec .storage-card small{color:var(--muted);font-size:11px}
+  .media-summary .storage-card strong{font-size:17px;margin-top:2px}
+  .media-summary .storage-card span{font-size:11px;color:var(--muted)}
+
+  .quick-jobs{display:flex;flex-direction:column;gap:0;margin:16px 0;border:1px solid #2f5f86;border-radius:12px;overflow:hidden;background:#11283b}
+  .quick-jobs:before{content:"Medya işleri";padding:10px 14px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fb8e0}
+  .quick-job{position:relative;display:block;border:0!important;border-top:1px solid #234a68!important;border-radius:0;background:#11283b!important;padding:11px 40px 11px 52px;min-height:54px}
+  .quick-job:before{content:"";position:absolute;left:14px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#2a6db0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 7l8 5-8 5z'/%3E%3C/svg%3E") no-repeat center/16px}
+  .quick-job:after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);font-size:24px;color:#8fb8e0}
+  .quick-job:active{background:#173a57!important}
+  .quick-job b{margin:0 0 2px;color:#fff;font-size:15px}
+  .quick-job small{display:block;font-size:12px;line-height:1.35}
+  .quick-job[data-job="media_deep"] b:after{content:"uzun sürer";margin-left:8px;padding:1px 7px;border-radius:999px;background:#4a3511;color:#ffcf7a;font-size:10px;font-weight:700;vertical-align:2px}
+
+  .media-sec{margin:10px 0;border:1px solid #2a3d4d;border-radius:12px;background:#121a21;overflow:hidden}
+  .media-sec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .media-sec>summary::-webkit-details-marker{display:none}
+  .media-sec>summary span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .media-sec>summary b{font-size:16px}
+  .media-sec>summary small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .media-sec>summary:after{content:"";width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa3b4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center/20px;transition:transform .15s}
+  .media-sec[open]>summary:after{transform:rotate(180deg)}
+  .media-sec[open]>summary{border-bottom:1px solid #2a3d4d}
+  .media-sec>:not(summary){margin-left:12px;margin-right:12px}
+  .media-sec>:last-child{margin-bottom:12px}
+  .media-sec-desc{margin-top:10px;margin-bottom:8px;color:var(--muted);font-size:12px;line-height:1.4}
+  .media-sec .status-note{font-size:12px}
+  .media-sec .table-panel{overflow:visible;border:0;background:none}
+  .media-sec .data-table{min-width:0;width:100%}
+  .media-sec .button-row{flex-wrap:wrap}
+  .media-sec .dt-table th:nth-child(3),.media-sec .dt-table td:nth-child(3){display:none}
+  .media-sec .data-table th,.media-sec .data-table td{padding:7px 6px;font-size:12px}
+
+  .media-sec .mq-table thead{display:none}
+  .media-sec .mq-table,.media-sec .mq-table tbody{display:block}
+  .media-sec .mq-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid #22323f}
+  .media-sec .mq-table td{display:block;padding:0;border:0}
+  .media-sec .mq-table td:first-child{grid-column:1/-1}
+  .media-sec .mq-table td:nth-child(3){grid-column:1;grid-row:2;color:var(--muted);font-size:12px}
+  .media-sec .mq-table td:nth-child(3):before{content:"Varsayılan: "}
+  .media-sec .mq-table td:nth-child(2){grid-column:2;grid-row:2}
+
+  .media-sec[data-media-sec="archive"] thead{display:none}
+  .media-sec[data-media-sec="archive"] table,.media-sec[data-media-sec="archive"] tbody{display:block}
+  .media-sec[data-media-sec="archive"] tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid #22323f;font-size:12px}
+  .media-sec[data-media-sec="archive"] td{display:inline;padding:0;border:0;color:var(--muted)}
+  .media-sec[data-media-sec="archive"] td:nth-child(1){grid-column:1;grid-row:1;font-size:14px}
+  .media-sec[data-media-sec="archive"] td:nth-child(2){grid-column:1;grid-row:2}
+  .media-sec[data-media-sec="archive"] td:nth-child(3){grid-column:1;grid-row:3}
+  .media-sec[data-media-sec="archive"] td:nth-child(3):after{content:" screenshot"}
+  .media-sec[data-media-sec="archive"] td:nth-child(4){grid-column:2;grid-row:3;text-align:right}
+  .media-sec[data-media-sec="archive"] td:nth-child(4):after{content:" trailer"}
+  .media-sec[data-media-sec="archive"] td:nth-child(5){grid-column:2;grid-row:1;text-align:right;color:var(--text);font-weight:700}
+  .media-sec[data-media-sec="archive"] td:nth-child(6){grid-column:2;grid-row:2;text-align:right}
+  .media-sec[data-media-sec="archive"] td[colspan]{grid-column:1/-1}
+}
+/* ---- Phone home + game page (7 Dec 2026). Desktop unchanged. ---- */
+@media(max-width:780px){
+  .page-head [data-job="full_refresh"]{display:none}
+
+  .cal-strip .cal-days{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+  .cal-strip .cal-days::-webkit-scrollbar{display:none}
+  .cal-strip .cal-days .cal-day{scroll-snap-align:start;min-width:0}
+  .cal-strip .cal-day-head{font-size:12px}
+
+  .game-summary-cover{display:none!important}
+  .game-title-row .btn{min-height:36px;padding:6px 11px;font-size:13px}
+  .about-clamp:not(.expanded) .about-clamp-body{max-height:320px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+  .about-more{display:flex;width:100%;justify-content:center;margin-top:10px}
+  .game-information-section summary{font-size:18px}
+  .chart-label{font-size:14px}
+}
+/* Phone: card star/cart sit in the card's lower-right corner; the price moves next to the discount so nothing overlaps. */
+@media(max-width:780px){
+  .game-card:has(>.priority-star){padding-right:84px}
+  .game-card>.priority-star,.game-card>.card-cart{top:auto!important;bottom:10px!important;left:auto!important;width:32px;height:32px;min-width:0;padding:0;display:grid;place-items:center;z-index:2}
+  .game-card>.priority-star{right:10px!important}
+  .game-card>.card-cart{right:46px!important}
+  .game-card:has(>.priority-star) .card-meta{justify-content:flex-start}
+  .game-card:has(>.priority-star) .card-meta .card-price{margin-left:0}
+}
+/* ---- Phone ASF + notifications (7 Dec 2026). Desktop unchanged. ---- */
+.asf-more{display:none}
+@media(max-width:780px){
+  .asf-tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin:0 0 12px}
+  .asf-tabs::-webkit-scrollbar{display:none}
+  .asf-tab{flex:none;white-space:nowrap;padding:10px 12px}
+  .asf-grid{display:flex!important;flex-direction:column;gap:6px}
+  .asf-grid.is-capped .asf-tile:nth-child(n+31){display:none}
+  .asf-more{display:block}
+  .asf-tile{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;padding:6px;border-radius:10px}
+  .asf-tile-cover{grid-column:1;grid-row:1;width:96px;height:45px;border-radius:6px;overflow:hidden;aspect-ratio:auto}
+  .asf-tile-head{grid-column:2;grid-row:1;border:0;padding:0;min-width:0}
+  .asf-tile-head b{font-size:14px}
+
+  .notif-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .notif-filters::-webkit-scrollbar{display:none}
+  .notif-filter{flex:none;padding:6px 12px;font-size:13px}
+  .notif-actions{padding-right:8px}
+  .notif-actions .icon-button{width:28px;height:28px}
+  .notif-actions .icon-button .ui-icon{width:14px;height:14px}
+}
