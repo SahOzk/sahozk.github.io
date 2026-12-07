@@ -1361,3 +1361,9 @@ a.btn[href="/backlog"]{white-space:nowrap}
   .notif-actions .icon-button{width:28px;height:28px}
   .notif-actions .icon-button .ui-icon{width:14px;height:14px}
 }
+/* Phone notifications: unread dot on the left (clear of the X button); rows marked read on this visit stay highlighted. */
+@media(max-width:780px){
+  .notif-dot{right:auto;left:4px}
+  .notif-row.fresh .notif-text b{font-weight:700;color:var(--text)}
+  .notif-row.fresh{background:rgba(61,139,253,.06)}
+}
