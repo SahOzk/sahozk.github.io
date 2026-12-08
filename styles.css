@@ -1367,3 +1367,176 @@ a.btn[href="/backlog"]{white-space:nowrap}
   .notif-row.fresh .notif-text b{font-weight:700;color:var(--text)}
   .notif-row.fresh{background:rgba(61,139,253,.06)}
 }
+/* Phone Backlog: showcase sections become swipe rows, compact profile header, one-line tabs, 3-column all-games grid. */
+@media(max-width:780px){
+  .bl-profile{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px 12px;padding:14px}
+  .bl-profile>.bl-avatar{width:64px;height:64px;font-size:22px}
+  .bl-profile-main h1{font-size:22px;margin:2px 0 4px}
+  .bl-profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:6px}
+  .bl-profile-stats b{font-size:18px}
+  .bl-profile-side{grid-column:1/-1}
+  .bl-profile-side .head-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
+  .bl-profile-side .head-actions::-webkit-scrollbar,.bl-tabs::-webkit-scrollbar,.bl-section .bl-grid::-webkit-scrollbar{display:none}
+  .bl-profile-side .head-actions .btn{flex:none;white-space:nowrap}
+  .bl-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .bl-tabs button{flex:none;white-space:nowrap}
+  .bl-section{margin-top:18px}
+  .bl-section .bl-grid{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+  .bl-section .bl-grid>.bl-card{flex:0 0 calc((100% - 10px)*.46);scroll-snap-align:start}
+  .bl-portrait .bl-section .bl-grid>.bl-card{flex-basis:calc((100% - 20px)/3)}
+  .bl-section .bl-card:hover{transform:none}
+  .bl-section .bl-card-body{padding:6px 8px 8px;gap:4px}
+  .bl-section .bl-card-body b{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bl-section .bl-meta{display:none}
+  .bl-section .bl-star{font-size:10.5px;padding:2px 5px}
+  #blGrid .bl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #blGrid .bl-card-body{padding:6px 7px 8px;gap:4px}
+  #blGrid .bl-card-body b{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #blGrid .bl-chip{font-size:10.5px;padding:1px 5px}
+  .bl-more{justify-content:center;margin-top:12px}
+}
+/* Phone İlgilenmediklerim: each card becomes a compact list row (small cover, name + date, undo button). */
+@media(max-width:780px){
+  .ignored-grid{grid-template-columns:1fr;gap:0}
+  .ignored-card{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:0 10px;border-width:0 0 1px;border-radius:0;background:none;padding:8px 0}
+  .ignored-cover{width:96px;border-radius:6px;overflow:hidden}
+  .ignored-card-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:0}
+  .ignored-card-body b{grid-column:1/-1}
+  .ignored-card-body>small{margin:0}
+  .ignored-card-body>.btn{margin:0;width:auto;padding:4px 9px;font-size:11.5px;white-space:nowrap}
+}
+/* Phone: Steam level page (hero, compact badge rows, badge grid) */
+@media(max-width:780px){
+  .page-head:has(+#levelPage) p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px}
+  .level-hero{display:grid;grid-template-columns:64px 1fr;gap:10px 12px;padding:12px}
+  .level-ring{width:64px;height:64px;border-width:3px}.level-ring b{font-size:22px}.level-ring small{font-size:10px}
+  .level-hero-main{min-width:0}
+  .level-xp-row{font-size:13px;margin-bottom:6px;gap:2px 10px}
+  .level-stats{gap:4px 10px;margin-top:8px;font-size:12px}
+  .level-hero-actions{grid-column:1/-1}.level-hero-actions .btn{padding:6px 12px;font-size:13px}
+  .level-search{margin:10px 0 8px}
+  .level-grid{grid-template-columns:1fr;gap:8px}
+  .level-card{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:8px 12px;cursor:pointer}
+  .level-card header{grid-column:1/-1;align-items:center}.level-card header b{font-size:14px}
+  .level-card .level-thumbs{grid-column:1;margin-top:2px;flex-wrap:nowrap;overflow:hidden}
+  .level-card .level-thumbs img{width:22px;height:22px}
+  .level-card .level-bar.small{grid-column:1/-1;grid-row:3;margin:2px 0 0}
+  .level-card>p.muted{grid-column:2;grid-row:2;margin:0;align-self:center;font-size:12px;white-space:nowrap}
+  .level-card .level-drops,.level-card .level-gone-note{grid-column:1/-1;margin:2px 0 0;font-size:12px}
+  .level-card .btn{display:none}
+  .level-badges{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .level-badge{flex-direction:column;gap:4px;padding:6px 4px;text-align:center;cursor:pointer}
+  .level-badge img,.level-badge-ph{width:46px;height:46px}
+  .level-badge div{align-items:center;width:100%}
+  .level-badge b{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+  .level-badge small{font-size:11px;line-height:1.25}
+  .level-badge small.muted{display:none}.level-badge.open small.muted{display:block}
+  .level-badge.open{border-color:#49a3ee}
+}
+/* Phone: Steam level tabs as a 3-button segmented switch */
+@media(max-width:780px){
+  .bl-tabs.level-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;margin:12px 0 4px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:visible}
+  .level-tabs .level-tab-long{display:none}
+  .bl-tabs.level-tabs button{border:0;border-radius:7px;margin:0;padding:8px 4px;font-size:13px;line-height:1.2;white-space:normal;text-align:center;color:var(--muted)}
+  .bl-tabs.level-tabs button.active{background:#2a6fb0;color:#fff;border:0}
+  .level-tabs .level-tab-n{white-space:nowrap}
+}
+/* Phone: Listelerim (one-row list chips, small heading buttons, short footer note) */
+@media(max-width:780px){
+  .list-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .list-tabs::-webkit-scrollbar{display:none}
+  .list-tabs .list-tab{flex:none;white-space:nowrap}
+  .section-title.list-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+  .list-heading h2{font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list-heading p{font-size:12px}
+  .list-heading .button-row{flex-wrap:nowrap;gap:6px}
+  .list-heading .button-row .btn{padding:5px 9px;font-size:12px;min-height:0}
+  .section:has(.list-heading)+.status-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px}
+}
+/* Tracked: icon spans are phone-only; desktop keeps text buttons */
+.trk-ico{display:none}
+/* Phone: Ozel takip (icon buttons inside the card, compact add box) */
+@media(max-width:780px){
+  .tracked-item{position:relative}
+  .tracked-item .game-card{padding-bottom:32px}
+  .tracked-item .tracked-controls{position:absolute;left:141px;bottom:9px;margin:0;padding:0;border:0;background:none}
+  .tracked-item .tracked-controls .button-row{flex-wrap:nowrap;gap:6px;margin:0}
+  .tracked-item .tracked-controls .btn{width:30px;height:28px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+  .tracked-item .trk-ico{display:inline}.tracked-item .trk-label{display:none}
+  .page-head:has(+.panel #trackedUrl)+.panel .filter-bar{flex-wrap:nowrap;gap:6px}
+  .page-head:has(+.panel #trackedUrl)+.panel .filter-bar input{flex:1 1 auto;min-width:0}
+  .page-head:has(+.panel #trackedUrl)+.panel .filter-bar .btn{flex:none;padding:8px 10px;font-size:13px}
+  .page-head:has(+.panel #trackedUrl)+.panel .status-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;margin-top:6px}
+}
+/* Job history window: phone list -> detail (desktop keeps two columns) */
+.history-phone-bar,.history-back,.history-list-dur{display:none}
+@media(max-width:780px){
+  .history-modal{padding:0;align-items:stretch}
+  .history-modal-panel{height:100dvh;width:100%;border-radius:0;border:0;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+  .history-modal-panel.is-list .history-modal-main{display:none}
+  .history-modal-panel.is-detail .history-modal-list{display:none}
+  .history-modal-list{flex-direction:column;overflow-x:hidden;overflow-y:auto;border:0;padding:0 10px 12px}
+  .history-phone-bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;background:var(--bg,#181b1d);padding:12px 2px 10px;border-bottom:1px solid #33434f;margin-bottom:4px}
+  .history-phone-bar b{font-size:18px}.history-phone-bar .btn{padding:6px 12px}
+  .history-list-item{width:100%;min-width:0;align-items:center;padding:10px 8px}
+  .history-list-item>span:not(.history-dot){flex:1;min-width:0}
+  .history-list-item:not(:last-child)::after{left:10px;right:10px;top:auto;bottom:-3px;border-right:0;border-bottom:1px solid #2b3842}
+  .history-list-dur{display:block;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+  .history-dot{margin-top:0}
+  .history-modal-head{flex-direction:column;align-items:stretch;gap:6px;padding:10px 14px}
+  .history-back{display:inline-flex;align-self:flex-start;padding:5px 10px;font-size:13px}
+  .history-modal-head h2{font-size:18px}.history-modal-head p{font-size:12px}
+  .history-head-facts{justify-content:flex-start;gap:10px}
+  .history-head-facts small{display:inline;margin-right:4px}
+  .history-head-facts [data-history-close]{display:none}
+  .history-modal-detail{padding:12px 14px 20px;font-size:14px}
+}
+/* Phone: Bundle list - games as a horizontal swipe strip, compact head */
+@media(max-width:780px){
+  .bundle-list .bundle-card-head{padding-bottom:6px}
+  .bundle-list .bundle-title-line h3{font-size:15px;line-height:1.25}
+  .bundle-list .bundle-title-line small{font-size:11.5px}
+  .bundle-list .bundle-owned-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.35;padding-top:6px;padding-bottom:0;margin-bottom:8px}
+  .bundle-list .bundle-tier-strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+  .bundle-list .bundle-tier-strip::-webkit-scrollbar,.bundle-list .bundle-preview::-webkit-scrollbar{display:none}
+  .bundle-list .bundle-tier-strip>*{flex:none}
+  .bundle-list .bundle-preview{display:flex;flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:12px;scrollbar-width:none;padding:8px 12px 10px;border-top:0}
+  .bundle-list .bundle-row{flex:0 0 132px;scroll-snap-align:start;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:4px 6px;padding:0;border:0;background:none;align-items:start}
+  .bundle-list .bundle-row::after,.bundle-list .bundle-row::before{display:none}
+  .bundle-list .bundle-row>:first-child{grid-column:1/-1;grid-row:1;width:132px;height:62px;object-fit:cover;border-radius:6px}
+  .bundle-list .bundle-row>div:nth-child(2){grid-column:1/-1;grid-row:2}
+  .bundle-list .bundle-row>div:nth-child(2) strong{font-size:12.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .bundle-list .bundle-row>div:nth-child(2) small{display:none}
+  .bundle-list .bundle-row>div:nth-child(2) small.bundle-kind-accent{display:block;font-size:11px;margin-top:2px}
+  .bundle-list .bundle-row>div:nth-child(3){grid-column:1;grid-row:3;justify-self:start;min-width:0}
+  .bundle-list .bundle-row>div:nth-child(3) .ownership{font-size:10.5px;padding:1px 5px;white-space:nowrap}
+  .bundle-list .bundle-row>div:nth-child(3) .ownership.new{display:none}
+  .bundle-list .bundle-row>div:nth-child(4){grid-column:2;grid-row:3;justify-self:end;text-align:right}
+  .bundle-list .bundle-row>div:nth-child(4) b{font-size:12.5px;white-space:nowrap}
+  .bundle-list .bundle-card-actions{padding-top:4px;gap:8px;flex-wrap:nowrap}
+  .bundle-list .bundle-card-actions .btn{padding:6px 11px;font-size:13px;min-height:0}
+}
+/* Calendar page: past toggle is phone-only */
+.cal-past-toggle{display:none}
+/* Phone: Kisisel takvim - hide empty days, past days behind a toggle, games as swipe strips */
+@media(max-width:780px){
+  .cal-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cal-filters select{width:100%;min-width:0;padding:7px 8px;font-size:13px}
+  .cal-filters .cal-check{justify-content:center;gap:0;padding:6px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);font-size:12.5px;color:var(--muted)}
+  .cal-filters .cal-check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .cal-filters .cal-check:has(input:checked){background:#1f3646;border-color:#3d6d8c;color:var(--text)}
+  .cal-filters .cal-check:has(input:focus-visible){outline:2px solid var(--blue)}
+  .cal-past-toggle{display:inline-flex;margin:0 0 4px;padding:6px 12px;font-size:13px}
+  .cal-weeks .cal-week:not(.has-games){display:none}
+  .cal-weeks:not(.show-past) .cal-week:not(.has-upcoming){display:none}
+  .cal-weeks:not(.show-past) .cal-day.is-past{display:none}
+  .cal-week{margin-top:14px}.cal-week h3{font-size:14px;margin-bottom:6px}
+  .cal-week-grid .cal-day.is-empty{display:none}
+  .cal-week-grid .cal-day{display:block;padding:8px 0 10px 10px}
+  .cal-week-grid .cal-day-head{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:6px;padding:0 0 6px}
+  .cal-week-grid .cal-day-games{flex-direction:row;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0 10px;scrollbar-width:none;padding-right:10px}
+  .cal-week-grid .cal-day-games::-webkit-scrollbar{display:none}
+  .cal-week-grid .cal-game{display:flex;flex-direction:column;flex:0 0 140px;gap:4px;scroll-snap-align:start}
+  .cal-week-grid .cal-game-name{font-size:12px;-webkit-line-clamp:2}
+  .cal-week-grid .cal-more{align-self:center;flex:none}
+}
