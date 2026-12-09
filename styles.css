@@ -1572,3 +1572,4 @@ a.btn[href="/backlog"]{white-space:nowrap}
 .ignored-name{color:inherit;text-decoration:none;min-width:0;display:block}
 .ignored-name:hover b{text-decoration:underline}
 a.ignored-cover{display:block;cursor:pointer}
+.storage-card .q-clear{margin-left:4px;padding:2px 10px;font-size:12px;min-height:0}
