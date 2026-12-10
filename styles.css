@@ -1573,3 +1573,108 @@ a.btn[href="/backlog"]{white-space:nowrap}
 .ignored-name:hover b{text-decoration:underline}
 a.ignored-cover{display:block;cursor:pointer}
 .storage-card .q-clear{margin-left:4px;padding:2px 10px;font-size:12px;min-height:0}
+/* Bundle detail on phones (10 Dec 2026): 2 columns, whole card opens the game, tier table, fixed selection bar. */
+.mobile-only{display:none}.product-stretch,.pc-interest-chip{display:none}
+.product-actions .pc-detail,.product-actions .pc-interest{display:contents}
+@media(max-width:620px){
+.mobile-only{display:block}
+.bundle-detail-main .bundle-products,.bundle-detail-main .nested-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bundle-detail-main .product-card{position:relative;border-radius:12px}
+.bundle-detail-main .product-card .product-stretch{display:block;position:absolute;inset:0;z-index:1;border-radius:inherit}
+.bundle-detail-main .product-card .product-actions,.bundle-detail-main .product-card .pc-interest-chip{position:relative;z-index:2}
+.bundle-detail-main .product-card>div{padding:0 10px;margin:6px 0}
+.bundle-detail-main .product-card h3{font-size:13px;line-height:1.3;margin:2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bundle-detail-main .product-card small{font-size:11.5px;line-height:1.4}
+.bundle-detail-main .product-card .pc-meta,.bundle-detail-main .product-card .pc-detail,.bundle-detail-main .product-card .pc-interest{display:none}
+.bundle-detail-main .product-card .product-actions{padding:4px 10px 10px;gap:6px}
+.bundle-detail-main .product-card .product-actions:empty{display:none}
+.bundle-detail-main .product-card .product-actions .btn{min-height:36px;padding:6px 8px;font-size:13px}
+.bundle-detail-main .product-card .pc-interest-chip{display:block;position:absolute;top:6px;right:6px}
+.pc-interest-chip .interest-button{font-size:0;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;justify-content:center;background:rgba(12,16,20,.78);border-color:rgba(255,255,255,.25)}
+.pc-interest-chip .interest-button::before{content:'\2715';font-size:14px;line-height:1}
+.pc-interest-chip .interest-button.ignored::before{content:'\21BA';font-size:16px}
+.bundle-tier-table{display:grid;gap:6px;margin:0 0 14px}
+.bundle-tier-table>div{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px;padding:10px 12px;border:1px solid #42474e;border-radius:10px;background:#232528}
+.bundle-tier-table b{color:var(--gold,#ffd18b);text-align:right}.bundle-tier-table small{color:#aeb5c0}
+.bundle-mobile-bar{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:70;border:1px solid #74c6a0;border-radius:12px;background:rgba(24,30,34,.97);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.bundle-mobile-bar summary{list-style:none;display:flex;flex-direction:column;gap:2px;padding:10px 14px;cursor:pointer;font-size:13px}
+.bundle-mobile-bar summary::-webkit-details-marker{display:none}
+.bundle-mobile-bar .saving{color:#8fe3ad;font-size:12px}
+.bundle-mobile-bar .bmb-body{padding:0 14px 12px;max-height:45vh;overflow:auto}
+.bundle-mobile-bar ul{margin:0 0 10px;padding-left:18px;font-size:13px;line-height:1.5}
+.bundle-detail-layout.has-mobile-bar{padding-bottom:70px}
+}
+/* Bundle card on phones, round 2 (10 Dec 2026): ownership as a symbol before the name, short price line, tighter card. */
+.pc-own,.pc-price-short,.bundle-detail-main .product-card .pc-price-short{display:none}
+@media(max-width:620px){
+.bundle-detail-main .product-card .pc-own-text,.bundle-detail-main .product-card .pc-price-long{display:none}
+.bundle-detail-main .product-card .pc-price-short{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bundle-detail-main .product-card .pc-own{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin:0 5px 0 0;vertical-align:-2px;font-size:13px;font-weight:700;line-height:1}
+.pc-own.wishlist::before{content:'\2605';color:#ffd18b}
+.pc-own.owned::before{content:'\2713';color:#8fe3ad}
+.pc-own.related::before{content:'\25D0';color:#ffad63}
+.pc-own.new::before{content:'\2298';color:#9aa4ae;font-size:14px}
+.bundle-detail-main .product-card>div{margin:4px 0}
+.bundle-detail-main .product-card>div:first-of-type{margin-top:8px}
+.bundle-detail-main .product-card h3{margin:0}
+.bundle-detail-main .product-card .product-actions{padding:6px 10px 10px}
+.bundle-detail-main .product-card .product-actions .btn{min-height:32px;padding:4px 8px}
+.pc-interest-chip .interest-button{display:flex;align-items:center;justify-content:center;gap:0;width:28px;height:28px;line-height:1}
+.pc-interest-chip .interest-button::before{display:block;font-size:13px;line-height:1;margin:0}
+.pc-interest-chip .interest-button.ignored::before{font-size:15px}
+}
+/* Settings on phones (10 Dec 2026): one-line scrolling tabs, fixed save bar after a change, short event list, two-line descriptions. */
+.clamp-more{display:none}
+@media(max-width:620px){
+.settings-tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:10px;margin-bottom:16px}
+.settings-tabs::-webkit-scrollbar{display:none}
+.settings-tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 13px}
+.settings-save-row:not(.is-dirty){display:none}
+.settings-save-row.is-dirty{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:70;flex-direction:row;align-items:center;gap:12px;margin:0;padding:10px 12px;background:#1d2a36;border:1px solid #4877a5;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.settings-save-row.is-dirty small{font-size:0}
+.settings-save-row.is-dirty small::before{content:'Kaydedilmedi';font-size:.85rem;color:#ffd18b;white-space:nowrap}
+.settings-save-row.is-dirty .btn{flex:0 0 auto}
+.settings-workspace:has(.settings-save-row.is-dirty){padding-bottom:72px}
+.desktop-only{display:none!important}
+.sale-event-list{list-style:none;margin:10px 0 0;padding:0;border:1px solid #3b4650;border-radius:12px;background:#252b30}
+.sale-event-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid #39434c;font-size:.85rem;line-height:1.4}
+.sale-event-list li:first-child{border-top:0}
+.sale-event-list b{color:#dcebf5;font-weight:650;min-width:0}
+.sale-event-list span{color:#a9bccb;white-space:nowrap}
+.clamp-2{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.clamp-more{display:block;align-self:flex-start;text-align:left;margin:2px 0 4px;padding:2px 0;border:0;background:none;color:#8fc3ff;font-size:.8rem;font-weight:650;cursor:pointer}
+}
+/* Settings on phones, part 2 (10 Dec 2026): one-line backup/exception rows, first rows + "more", slim collection rows, collapsed connection cards. */
+.phone-more-rest{display:contents}
+.conn-badge{display:none}
+@media(max-width:620px){
+.phone-more-rest:not(.is-open){display:none}
+.phone-more-btn{margin:8px 0 0}
+.settings-workspace .backup-row{flex-wrap:nowrap;gap:8px;padding:9px 0}
+.settings-workspace .backup-row>div{min-width:0;flex:1 1 auto}
+.settings-workspace .backup-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem;line-height:1.35}
+.settings-workspace .backup-row small{margin-top:2px;font-size:.78rem;line-height:1.35}
+.settings-workspace .backup-row .btn{flex:0 0 auto;min-height:34px;padding:5px 10px;font-size:.82rem}
+.lucky-cols{gap:6px;grid-template-columns:minmax(0,1fr)}
+.lucky-col-row{min-width:0}
+.lucky-col-row{padding:5px 8px 5px 10px;gap:8px}
+.lucky-col-row>div{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1 1 auto}
+.lucky-col-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:.9rem}
+.lucky-col-row small{flex:0 0 auto;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75rem;min-width:0}
+.lucky-col-row select{min-width:92px;width:92px;min-height:34px;padding:4px 6px;font-size:.85rem}
+.connections-grid{gap:8px}
+.settings-workspace .connection-item{padding:12px 14px}
+.settings-workspace .connection-item h3{display:flex;align-items:center;gap:8px;margin:0;font-size:.95rem;cursor:pointer}
+.connection-item h3::after{content:'\25BE';margin-left:4px;color:var(--muted);font-size:.8rem}
+.connection-item.is-open h3{margin-bottom:12px}
+.connection-item.is-open h3::after{content:'\25B4'}
+.connection-item:not(.is-open)>:not(h3){display:none}
+.conn-badge{display:inline-block;margin-left:auto;font-size:.75rem;font-weight:650;padding:2px 8px;border-radius:20px;border:1px solid var(--line2,#42474e);color:var(--muted)}
+.conn-badge.ok{color:#8fe3ad;background:#20372c;border-color:#3b6b51}
+.conn-badge.warn{color:#ffad63;background:#3b3022;border-color:#776044}
+.provider-status-card{padding:12px 14px}
+.provider-status-heading{cursor:pointer}
+.provider-status-card:not(.is-open):has(.provider-status-badge.disabled)>:not(.provider-status-heading){display:none}
+}
+/* Phone header cart (10 Dec 2026): .mobile-only made it display:block, so the icon sat at the left; centre it like the search button. */
+@media(max-width:620px){.icon-button.mobile-cart{display:inline-flex;align-items:center;justify-content:center;position:relative}}
