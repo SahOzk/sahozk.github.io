@@ -1678,3 +1678,15 @@ a.ignored-cover{display:block;cursor:pointer}
 }
 /* Phone header cart (10 Dec 2026): .mobile-only made it display:block, so the icon sat at the left; centre it like the search button. */
 @media(max-width:620px){.icon-button.mobile-cart{display:inline-flex;align-items:center;justify-content:center;position:relative}}
+
+/* Eşleşmeyen bundle ürünleri */
+.bundle-unmatched{margin-top:18px}
+.bundle-unmatched summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.bundle-unmatched summary small{opacity:.7}
+.bundle-unmatched-list{margin-top:12px;display:grid;gap:6px}
+.bundle-unmatched-row{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04)}
+.bundle-unmatched-row div{display:grid;gap:2px;min-width:0}
+.bundle-unmatched-row small{opacity:.65}
+.bundle-unmatched-row span{white-space:nowrap;color:#f0b35a;font-size:.9em}
+.bundle-unmatched-row.is-info span{color:inherit;opacity:.6}
+@media (max-width:700px){.bundle-unmatched-row{flex-direction:column}.bundle-unmatched-row span{white-space:normal}}
