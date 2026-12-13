@@ -1698,3 +1698,4 @@ a.ignored-cover{display:block;cursor:pointer}
 .card-eneba b{color:#fff}
 .card-eneba .good{color:#7ee2a8;font-weight:600}
 .card-eneba-note{display:block;margin-top:3px;font-size:11px;color:#8ea4b5}
+.review-none{background:rgba(174,181,192,.12);color:var(--muted);font-weight:700}
