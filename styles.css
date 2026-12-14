@@ -1699,3 +1699,5 @@ a.ignored-cover{display:block;cursor:pointer}
 .card-eneba .good{color:#7ee2a8;font-weight:600}
 .card-eneba-note{display:block;margin-top:3px;font-size:11px;color:#8ea4b5}
 .review-none{background:rgba(174,181,192,.12);color:var(--muted);font-weight:700}
+/* Ayarlar > Yedekler: yedek doğrulama sonucu (14 Ara 2026) */
+.health-pill{border:1px solid var(--green);color:var(--green);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap;align-self:center}.health-pill.bad{border-color:var(--red);color:var(--red)}
