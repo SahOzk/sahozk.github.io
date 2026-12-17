@@ -1702,3 +1702,46 @@ a.ignored-cover{display:block;cursor:pointer}
 /* Ayarlar > Yedekler: yedek doğrulama sonucu (14 Ara 2026) */
 .health-pill{border:1px solid var(--green);color:var(--green);border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap;align-self:center}.health-pill.bad{border-color:var(--red);color:var(--red)}
 #healthBackupBox{display:grid;gap:16px;margin-top:16px}#healthBackupBox>*{margin:0}.gd-help{display:block;width:100%;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.gd-help>summary{display:block;cursor:pointer;padding:10px 12px;font-weight:600;color:var(--blue);white-space:normal}.gd-help>summary::-webkit-details-marker{display:none}.gd-help>summary::before{content:'▸ '}.gd-help[open]>summary::before{content:'▾ '}.gd-help>div{padding:0 14px 12px}.gd-help ol{margin:6px 0 0;padding-left:20px;line-height:1.6}
+
+/* Feels-fast layer (17 Dec 2026): skeleton loading, skeleton handoff, instant button feedback, reduced motion. */
+.skel-wrap{padding:4px 0}.skel-note{margin:0 0 14px;color:var(--muted);font-size:13px}
+.skel{display:block;border-radius:8px;background:linear-gradient(90deg,#1d2a35 0%,#2a3b49 50%,#1d2a35 100%);background-size:200% 100%;animation:skelshine 1.4s ease-in-out infinite}
+.skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.skel-card{border:1px solid #28465d;background:#102232;border-radius:13px;overflow:hidden;padding-bottom:14px}
+.skel-cover{height:112px;border-radius:0}.skel-card .skel-line{height:12px;width:78%;margin:12px 12px 0}.skel-card .skel-line.short{width:42%}
+.skel-rows{display:grid;gap:10px}.skel-row{display:flex;align-items:center;gap:12px}.skel-thumb{width:120px;height:56px;flex:none}.skel-row .skel-line{height:14px;flex:1;max-width:520px}
+.skel-block{height:220px;border-radius:13px}
+@keyframes skelshine{from{background-position:100% 0}to{background-position:-100% 0}}
+#app.swt-enter>*{animation:swtfade .3s ease both}
+.btn{transition:background .15s,border-color .15s,transform .08s}
+.btn:active:not(:disabled){transform:scale(.97)}
+.is-busy{cursor:progress!important}.btn.is-busy{opacity:.85}
+.btn.is-busy::after{content:'';width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;flex:none;animation:spin .7s linear infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+/* Motion layer (18 Dec 2026): toggle squash, tab marker glide, hold to confirm, toast stack, leaving cards, drag lift, stage the focus, image reveal. */
+.switch span:before{transition:transform .2s cubic-bezier(.3,1.4,.5,1),width .12s ease}
+.switch:active span:before{width:24px}.switch:active input:checked+span:before{transform:translateX(14px)}
+.settings-tabs,.bl-tabs{position:relative}
+.tab-pill{position:absolute;left:0;top:0;z-index:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),width .28s cubic-bezier(.2,.8,.2,1),height .28s}
+.settings-tabs.has-pill>button{position:relative;z-index:1}.settings-tabs .tab-pill{background:#203751;border:1px solid #4877a5;border-radius:9px;box-sizing:border-box}
+.settings-tabs.has-pill>button[aria-selected=true]{background:transparent;border-color:transparent}
+.bl-tabs .tab-pill{background:none;border-bottom:3px solid #49a3ee;box-sizing:border-box}
+.bl-tabs.has-pill>button.active,.bl-tabs.has-pill>button[aria-selected=true]{border-bottom-color:transparent}
+button.holding{position:relative;overflow:hidden;-webkit-touch-callout:none;user-select:none}
+button.holding::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.16);transform-origin:left;transform:scaleX(var(--hold,0));pointer-events:none}
+button.hold-done{animation:holdpulse .45s ease}
+@keyframes holdpulse{0%{box-shadow:0 0 0 0 rgba(255,111,117,.55)}100%{box-shadow:0 0 0 12px rgba(255,111,117,0)}}
+.toast-stack{align-content:end}.toast{cursor:pointer;transition:opacity .2s,transform .2s}
+.toast.leaving{opacity:0;transform:translateX(24px) scale(.96)}
+.toast-stack .toast:not(.leaving):nth-last-child(n+3){opacity:.75;transform:scale(.97)}
+.swt-leaving{animation:swtleave .3s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes swtleave{to{opacity:0;transform:scale(.86);filter:blur(2px)}}
+.bl-fav-row.drag-lift{transform:scale(1.02);box-shadow:0 14px 30px rgba(0,0,0,.45);background:var(--panel2);border-radius:8px}
+.bl-fav-row.dragging{opacity:.35;outline:2px dashed #4f8fd6;outline-offset:-2px;border-radius:8px}
+img.swt-reveal{animation:swtreveal .45s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:no-preference){.swt-dialog-scrim{background:rgba(2,8,13,.74);backdrop-filter:blur(5px) saturate(.8)}}
+@keyframes swtreveal{from{clip-path:inset(0 0 100% 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}/* Toggle squash for Backlog switches too */
+.bl-switch-ui::after{transition:transform .2s cubic-bezier(.3,1.4,.5,1),width .12s ease}
+.bl-switch:active .bl-switch-ui::after{width:21px}.bl-switch:active input:checked+.bl-switch-ui::after{transform:translateX(11px)}
+.bl-pill{transition:transform .12s}.bl-pill:active{transform:scale(.95)}
