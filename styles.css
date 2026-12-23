@@ -1696,6 +1696,11 @@ a.ignored-cover{display:block;cursor:pointer}
 .eneba-badge:hover{filter:brightness(1.15)}
 .card-eneba{margin-top:7px;font-size:12px;color:#c9d6e0}
 .card-eneba b{color:#fff}
+.eneba-first{color:var(--text)}
+.eneba-change{font-weight:700}
+.eneba-change.up{color:#ff9d8a}
+.eneba-change.down{color:#7ee2a8}
+.fact .saving-none{font-size:13px;font-weight:600;color:var(--muted)}
 .card-eneba .good{color:#7ee2a8;font-weight:600}
 .card-eneba-note{display:block;margin-top:3px;font-size:11px;color:#8ea4b5}
 .review-none{background:rgba(174,181,192,.12);color:var(--muted);font-weight:700}
